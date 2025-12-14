@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Clone</title>
+    {% csrf_token %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav id="navbar" style="display: none;">
+            <div class="nav-container">
+                <h1>Instagram Clone</h1>
+                <div class="nav-links">
+                    <button onclick="showFeed()">Home</button>
+                    <button onclick="showCreatePost()">Create</button>
+                    <button onclick="showProfile()">Profile</button>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Login/Signup Page -->
+        <div id="auth-page">
+            <div class="auth-container">
+                <h2 id="auth-title">Login</h2>
+                <form id="auth-form">
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="email" id="email" placeholder="Email" style="display: none;">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit" id="auth-submit">Login</button>
+                </form>
+                <p>
+                    <span id="auth-switch-text">Don't have an account?</span>
+                    <a href="#" onclick="toggleAuth()" id="auth-switch-link">Sign up</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Home Feed Page -->
+        <div id="feed-page" style="display: none;">
+            <div class="container">
+                <h2>Your Feed</h2>
+                <div id="posts-container"></div>
+            </div>
+        </div>
+
+        <!-- Create Post Page -->
+        <div id="create-page" style="display: none;">
+            <div class="container">
+                <h2>Create New Post</h2>
+                <form id="create-form">
+                    <input type="url" id="image-url" placeholder="Image URL" required>
+                    <textarea id="caption" placeholder="Write a caption..." rows="3"></textarea>
+                    <button type="submit">Share Post</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" style="display: none;">
+            <div class="container">
+                <div class="profile-header">
+                    <h2 id="profile-username"></h2>
+                    <div class="profile-stats">
+                        <span id="posts-count">0 posts</span>
+                        <span id="followers-count">0 followers</span>
+                        <span id="following-count">0 following</span>
+                    </div>
+                    <button id="follow-btn" onclick="toggleFollow()" style="display: none;">Follow</button>
+                </div>
+                <div class="profile-posts">
+                    <h3>Posts</h3>
+                    <div id="profile-posts-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post Detail Modal -->
+        <div id="post-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="modal-post"></div>
+                <div id="modal-comments"></div>
+                <form id="comment-form">
+                    <input type="text" id="comment-text" placeholder="Add a comment..." required>
+                    <button type="submit">Post</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
